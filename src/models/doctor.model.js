@@ -1,6 +1,5 @@
 import mongoose, { Schema } from "mongoose";
 
-
 const doctorProfileSchema = new Schema({
   userId: {
     type: Schema.Types.ObjectId,
@@ -19,12 +18,9 @@ const doctorProfileSchema = new Schema({
     min: 0
   },
   clinic: {
-    // In a real app, you might just store the ID and populate it.
-    // For simplicity in registration, we might create a dummy clinic or expect an ID.
     type: Schema.Types.ObjectId,
-    ref: 'Clinic',
-    // This can be set to false if doctors can register without an assigned clinic initially.
-    required: true
+    ref: 'Clinic'
+    // This field is now optional
   },
   consultationFee: {
     type: Number,
@@ -61,3 +57,5 @@ doctorProfileSchema.index({ specialization: 1 });
 const DoctorProfile = mongoose.model('DoctorProfile', doctorProfileSchema);
 
 export default DoctorProfile;
+
+
